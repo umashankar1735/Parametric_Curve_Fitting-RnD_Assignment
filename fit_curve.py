@@ -131,9 +131,12 @@ def desmos_string(theta, M, Xoff):
 
 # ------------------------------ Main ------------------------------ #
 def main():
-    data_path = Path("XY_DATA.csv")
+    base_dir = Path(__file__).resolve().parent
+    data_path = base_dir / "xy_data.csv"
     if not data_path.exists():
-        raise FileNotFoundError("XY_DATA.csv not found in working directory.")
+        data_path = base_dir / "XY_DATA.csv"
+    if not data_path.exists():
+        raise FileNotFoundError("xy_data.csv not found alongside fit_curve.py.")
 
     df = pd.read_csv(data_path)
     pts = df[["x", "y"]].to_numpy()
@@ -185,8 +188,9 @@ def main():
     plt.legend()
     plt.grid(True, alpha=0.3)
     plt.tight_layout()
-    plt.savefig("visualization.png", dpi=180)
-    print("\nSaved plot -> visualization.png")
+    out_plot = base_dir / "Visualization.png"
+    plt.savefig(out_plot, dpi=180)
+    print(f"\nSaved plot -> {out_plot.name}")
 
 
 if __name__ == "__main__":
